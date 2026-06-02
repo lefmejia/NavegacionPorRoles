@@ -2,6 +2,7 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
 import HomeScreen from "../screens/HomeScreen";
 import SettingsScreen from "../screens/SettingsScreen";
+import { useAuth } from "../contexts/AuthContext";
 
 //1. declarar tipado para pantallas y sus parametros
 type TabsParamList = {
@@ -16,11 +17,15 @@ const Tab = createBottomTabNavigator<TabsParamList>();
 export type { TabsParamList };
 
 export default function TabNavigator() {
+  const {user} = useAuth();
+  const isAdmin = user?.rol === "admin";
+
   return (
     <Tab.Navigator
       screenOptions={{
         tabBarActiveTintColor: "#5f0650",
       }}
+      initialRouteName={isAdmin? "Settings" : "Home"}
     >
       <Tab.Screen
         name="Home"
@@ -33,16 +38,20 @@ export default function TabNavigator() {
           ),
         }}
       />
-      <Tab.Screen
-        name="Settings"
-        component={SettingsScreen}
-        options={{
-          title: "Configuración",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="settings" size={size} color={color} />
-          ),
-        }}
-      />
+
+      {isAdmin && (
+        <Tab.Screen
+          name="Settings"
+          component={SettingsScreen}
+          options={{
+            title: "Configuración",
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="settings" size={size} color={color} />
+            ),
+          }}
+        />
+      )}
+      
     </Tab.Navigator>
   );
 }

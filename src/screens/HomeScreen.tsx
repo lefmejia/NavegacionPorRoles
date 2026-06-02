@@ -1,6 +1,9 @@
 import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { StatusBar } from "expo-status-bar";
+import { useAuth } from "../contexts/AuthContext";
+import { navigationRef } from "../navigation/NavigationService";
+import CustomButton from "../components/CustomButton";
 
 type RoutinePreviewProps = {
   title: string;
@@ -10,85 +13,34 @@ type RoutinePreviewProps = {
 
 
 export default function HomeScreen() {
+  const { logout } = useAuth();
 
+  const handleLogout = () => {
+    logout();
+    if (navigationRef.isReady()) {
+      navigationRef.reset({
+        index: 0,
+        routes: [{ name: "Login" }],
+      });
+    }
+  };
+  
   return (
-    <View>
-      <Text>Bienvenido a Home</Text>
+    <View style={styles.container}>
+      <Text style={styles.text}>Bienvenido a Home</Text>
+      <CustomButton title="Log out" onPress={handleLogout} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  greeting: {
-    fontSize: 22,
-    fontWeight: "700",
-    marginBottom: 4,
-  },
-  subGreeting: {
-    fontSize: 14,
-    marginBottom: 16,
-  },
-  statsRow: {
-    flexDirection: "row",
-    gap: 10,
-    marginBottom: 16,
-  },
-  stat: {
-    flex: 1,
-    borderRadius: 9,
-    borderWidth: 1,
-    borderColor: "gray",
-    padding: 12,
-    alignItems: "center",
-  },
-  statNum: {
-    fontSize: 22,
-    fontWeight: "700",
-  },
-  statLabel: {
-    fontSize: 11,
-    marginTop: 2,
-  },
-  routineCard: {
-    borderRadius: 9,
-    borderWidth: 1,
-    borderColor: "gray",
-    padding: 14,
-    marginBottom: 8,
-  },
-  routineHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    marginBottom: 10,
-  },
-  routineTitle: {
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  emptyText: {
-    fontSize: 13,
-    fontStyle: "italic",
-  },
-  stepRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 8,
-    gap: 6,
-  },
-  stepNum: {
-    fontSize: 14,
-    fontWeight: "700",
-    width: 20,
-  },
-  stepContent: {
-    flex: 1,
-  },
-  stepName: {
-    fontSize: 14,
-    fontWeight: "500",
-  },
-  stepCat: {
-    fontSize: 11,
-  },
-});
+    container:{
+        flex:1,
+        alignItems: "center",
+        justifyContent: "center"
+    },
+    text:{
+        paddingTop:10,
+        paddingBottom:10
+    }
+})
