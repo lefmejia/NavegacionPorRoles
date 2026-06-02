@@ -3,6 +3,7 @@ import CustomButton from "../components/CustomButton";
 import { useState } from "react";
 
 export default function LoginScreen({navigation}:any) {
+    const [rol, setRol] = useState("common");
     
     const cambiarRol = () => {
         
