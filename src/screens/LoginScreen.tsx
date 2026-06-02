@@ -1,17 +1,20 @@
 import { View, Text, StyleSheet } from "react-native";
 import CustomButton from "../components/CustomButton";
 import { useState } from "react";
+import { Rol, useAuth } from "../contexts/AuthContext";
 
 export default function LoginScreen({navigation}:any) {
-    const [rol, setRol] = useState("common");
+    const [rol, setRol] = useState<Rol>("common");
+
+    const {login} = useAuth();
     
     const cambiarRol = () => {
-        
+        rol === "admin"? setRol("common") : setRol("admin");
     }
 
     const handleLogin = () => {
         try{
-
+            const isAdmin = login(rol);
             navigation.navigate('MainTabs');
 
         }catch (error){
@@ -21,7 +24,7 @@ export default function LoginScreen({navigation}:any) {
 
     return(
         <View style={styles.container}>
-            <Text style={styles.text}> Tu rol es: </Text>
+            <Text style={styles.text}> Tu rol es: {rol}</Text>
 
             <CustomButton title={"Cambiar rol"} 
             onPress={cambiarRol}/>

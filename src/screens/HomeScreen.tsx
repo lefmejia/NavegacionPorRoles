@@ -13,7 +13,7 @@ export default function HomeScreen() {
 
   return (
     <View>
-      <Text>Bienvenido a Home Screen</Text>
+      <Text>Bienvenido a Home</Text>
     </View>
   );
 }

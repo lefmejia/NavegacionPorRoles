@@ -1,7 +1,7 @@
 import { createContext, useContext, useState } from "react";
 
 //1. Tipado de objeto principal del contexto
-type Rol = "admin" | "common";
+export type Rol = "admin" | "common";
 
 type User = {
     rol: Rol;
